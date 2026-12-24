@@ -1,0 +1,21 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset('iris')
+
+plt.figure(figsize=(6, 4))
+sns.barplot(x='species', y='petal_length', data=df)
+plt.title('Average Petal Length by Species')
+plt.show()
+
+plt.figure(figsize=(6, 4))
+plt.hist(df['sepal_length'], bins=15, edgecolor='black')
+plt.title('Distribution of Sepal Length')
+plt.xlabel('Sepal Length')
+plt.ylabel('Frequency')
+plt.show()
+
+plt.figure(figsize=(6, 4))
+sns.scatterplot(x='sepal_length', y='petal_length', hue='species', data=df)
+plt.title('Sepal Length vs Petal Length')
+plt.show()
